@@ -182,6 +182,16 @@ Pravidelnosť je hlavný ukazovateľ pre štát a samosprávu (viď [ADR-015](ap
 
 **Prefer:** (C), s (A) ako prvým ukazovateľom v MVP. (A) sa v dokumentácii a na webe uvádza ako príklad.
 
+### Q-029 🟡 Vlastný záznam pohybu a indikátory EÚ
+
+Typ `self_tracked` (ADR-017) prináša pohyb, ktorý osoba zaznamená sama. Treba určiť: (1) ktoré zdroje sa prijímajú (aplikácie, hodinky, ručný záznam), (2) minimálne trvanie a overenie, (3) ako odstrániť duplicitu s aktivitou zapísanou organizátorom, (4) ako typy aktivít namapovať na indikátory, ktoré EÚ dohodne pri revízii odporúčania Rady k HEPA (Q1 2027) a pre národné Sport and Physical Activity Data Hubs.
+
+- **(A)** Vlastný záznam sa do ukazovateľov pravidelnosti nezapočítava, len sa zobrazuje osobe
+- **(B)** Započítava sa, ale vždy oddelene (`recordedBy: self`) a s minimálnym trvaním
+- **(C)** Započítava sa až po zladení s indikátormi EÚ
+
+**Prefer:** (B) pre MVP, (C) po revízii HEPA.
+
 ---
 
 ## Bezpečnosť a privacy

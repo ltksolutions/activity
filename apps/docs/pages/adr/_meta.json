@@ -16,6 +16,7 @@
   "0014-licensing-eupl-reuse": "ADR-014 · Licenčný model (EUPL-1.2 + CC-BY-4.0 + REUSE)",
   "0015-jednotne-typy-aktivit": "ADR-015 · Jednotné typy aktivít",
   "0016-dalsie-typy-aktivit": "ADR-016 · Tábor, antidoping, organizátor",
+  "0017-pohyb-pre-vsetkych": "ADR-017 · Pohyb pre všetkých",
   "template": {
     "title": "ADR template",
     "display": "hidden"

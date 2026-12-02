@@ -56,6 +56,10 @@ Typ konverzácie v Courier subsystéme, kde **málo publisherov** posiela správ
 
 Typ aktivity — **tábor alebo sústredenie**: viacdňová aktivita s programom, ubytovaním a dozorom. Pri maloletých platí safeguarding. Pohybová aktivita, skupina Tréning.
 
+### `course`
+
+Typ aktivity — **kurz alebo lekcia s lektorom** (plávanie, cvičenie seniorov, zdravotné cvičenie). Zapisuje organizátor kurzu. Pohybová aktivita, skupina Cvičenie a pohyb.
+
 ### Caddy
 
 Webový server / reverse proxy s **automatickým TLS** cez Let's Encrypt. Používame ho ako **edge layer** pre on-demand TLS pri custom doménach organizácií. Detaily v [ops/deployment](ops/deployment).
@@ -122,7 +126,7 @@ Typ aktivity — **antidopingová kontrola**. Citlivá: eviduje sa len priebeh a
 
 ### `exercise`
 
-Typ aktivity — **cvičenie a pohyb** mimo súťaží: pravidelné aj príležitostné cvičenie (joga, fitness, beh, turistika, plávanie). Jadro „športu pre všetkých“. Pohybová aktivita.
+Typ aktivity — **cvičenie a pohyb** mimo súťaží: pravidelné aj príležitostné cvičenie (joga, fitness, beh v skupine), ktoré zapisuje organizátor. Jadro „športu pre všetkých“ spolu s `course`, `school_pe`, `public_event`, `hiking` a `self_tracked` (ADR-017). Pohybová aktivita.
 
 ### Externý mentor
 
@@ -157,6 +161,10 @@ General Data Protection Regulation — európske nariadenie o **ochrane osobnýc
 Typ konverzácie v Courier — **3+ účastníkov**, všetci čítajú a píšu. Server-side šifrované. Voliteľne admin / moderátor.
 
 ## I
+
+### `hiking`
+
+Typ aktivity — **turistika, cykloturistika a pohyb v prírode**, organizovaný (pochod, výlet oddielu) aj individuálny. Pohybová aktivita, skupina Cvičenie a pohyb.
 
 ### Incident report
 
@@ -306,6 +314,14 @@ V Courier — **rodič vystupuje ako zástupca dieťaťa**. `participantType: 'p
 
 Typ aktivity — **rozhodovanie zápasu alebo preteku** (hlavný rozhodca, asistent, štvrtý rozhodca, VAR). Pohybová aktivita.
 
+### `public_event`
+
+Typ aktivity — **účasť na nesúťažnom podujatí pre verejnosť** (beh pre všetkých, cyklojazda, slet, Európsky týždeň športu). Súťažná účasť je `match`. Pohybová aktivita, skupina Cvičenie a pohyb.
+
+### `recordedBy`
+
+Pole spoločnej kostry aktivity: `organizer` (zapísal organizátor alebo certifikovaná aplikácia) alebo `self` (zapísala osoba sama). Štatistiky uvádzajú obe zložky oddelene (ADR-017).
+
 ### Redis
 
 In-memory **key-value store**. V systéme používame na: pub/sub (Courier real-time), cache, rate limiting counters.
@@ -320,6 +336,10 @@ Flag pre **súdne obmedzený rodičovský prístup**. Pri `true` rodič stráca 
 
 ## S
 
+### `school_pe`
+
+Typ aktivity — **hodina školskej telesnej výchovy**. Zapisuje škola; pre štát sa vydávajú len súhrnné počty, prístup rodiča cez ParentalAccess. Pohybová aktivita, skupina Cvičenie a pohyb.
+
 ### Scope
 
 V OAuth/OIDC — **granulárna autorizačná hodnota**. Príklady: `registry.read`, `activity.write`, `courier.admin`. Detaily v [mcp-servers](mcp-servers).
@@ -331,6 +351,10 @@ Pole `schemaVersion` na každom dokumente. Pri lazy migration repository kontrol
 ### SCFLE
 
 Skratka nepoužívame, viď CSFLE.
+
+### `self_tracked`
+
+Typ aktivity — **vlastný záznam pohybu**, ktorý osoba zapne **dobrovoľne** (aplikácia, hodinky, ručný záznam; aj aktívna doprava). Dá sa kedykoľvek vypnúť a zmazať. `recordedBy: self`. Pohybová aktivita, skupina Cvičenie a pohyb.
 
 ### Soft delete
 

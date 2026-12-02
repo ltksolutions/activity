@@ -1,0 +1,60 @@
+# ADR-017 · Pohyb pre všetkých: školská telesná výchova, kurzy, podujatia pre verejnosť, turistika a vlastný záznam
+
+> **Status:** ✅ Accepted
+> **Dátum:** 2026-12-02
+> **Rozhodli:** Ján Letko, asistent
+> **Súvisí s:** [ADR-015](0015-jednotne-typy-aktivit), [ADR-016](0016-dalsie-typy-aktivit), [Q-028](../../../../OPEN_QUESTIONS.md), [Q-029](../../../../OPEN_QUESTIONS.md)
+
+## Kontext
+
+Európska komisia v stratégii *Reinforcing the European Sport Model* (november 2026) uznáva neformálny, samoorganizovaný a digitálne podporovaný rekreačný šport a navrhuje národné *Sport and Physical Activity Data Hubs*, ktoré budú zbierať dáta o pohybe podľa indikátorov dohodnutých v EÚ (revízia odporúčania Rady k HEPA, Q1 2027). Odporúčania WHO z roku 2020 hovoria, že sa počíta každý pohyb – v práci, v športe a voľnom čase, v doprave aj v domácnosti.
+
+Doterajších 15 typov (ADR-016) dobre pokrýva organizovaný šport, ale v oblasti „športu pre všetkých“ je len jeden typ `exercise`. Pre štát je kľúčová otázka, **ktoré aktivity športu pre všetkých sú merateľné a kto ich organizuje a zapisuje**.
+
+## Rozhodnutie
+
+Pridáva sa päť pohybových typov do skupiny **Cvičenie a pohyb**; zoznam má **20 typov v 8 skupinách**.
+
+| `activityType` | Collection | Pohybová | Kto zapisuje |
+|---|---|---|---|
+| `school_pe` | `physicalEducationLesson` | áno | škola (cez školský systém) |
+| `course` | `courseSession` | áno | organizátor kurzu: klub, telovýchovná jednota, Sokol, asociácia športu pre všetkých, fitness centrum, obec, plavecká škola |
+| `public_event` | `publicEventParticipation` | áno | organizátor podujatia: obec, spolok, klub, usporiadateľ |
+| `hiking` | `hiking` | áno | organizátor (turistický klub, oddiel) alebo osoba sama |
+| `self_tracked` | `selfTrackedActivity` | áno | osoba sama, **dobrovoľne** (aplikácia, hodinky, ručný záznam) |
+
+- **`school_pe`** — hodina školskej telesnej výchovy. Dáta drží škola; pre štát sa vydávajú len súhrnné počty. Prístup rodiča cez ParentalAccess.
+- **`course`** — opakovaná lekcia s lektorom (plávanie, cvičenie seniorov, korčuľovanie, zdravotné cvičenie). Na rozdiel od `exercise` má program a lektora.
+- **`public_event`** — nesúťažné podujatie pre verejnosť: beh pre všetkých, cyklojazda, slet, Európsky týždeň športu. Súťažná účasť ostáva `match`.
+- **`hiking`** — turistika, cykloturistika a pohyb v prírode, organizovaný (pochod, výlet oddielu) aj individuálny.
+- **`self_tracked`** — pohyb, ktorý osoba zaznamená sama: beh, bicykel, chôdza, aktívna doprava do práce či školy. Zapína ho osoba sama a môže ho kedykoľvek vypnúť a zmazať. Bez súhlasu sa nič neimportuje.
+- `exercise` ostáva pre cvičenie mimo súťaží (jóga, fitness, beh v skupine), ktoré zapisuje organizátor.
+
+Do spoločnej kostry aktivity pribúda pole **`recordedBy`**: `organizer` (zapísal organizátor alebo certifikovaná aplikácia) alebo `self` (zapísala osoba sama). Štatistiky pre štát uvádzajú obe zložky **oddelene**, aby bolo jasné, čo je overený záznam a čo vlastný.
+
+## Dôsledky
+
+### Pozitívne
+
+- Štát vidí pohyb aj mimo klubov a zväzov: školy, kurzy, podujatia obcí, turistiku a vlastný pohyb ľudí.
+- Typy sa dajú priradiť k doménam pohybu podľa WHO a k indikátorom HEPA (šport a voľný čas, škola, doprava).
+- Organizátori športu pre všetkých (Sokol, Orel, asociácie športu pre všetkých, turistické kluby, obce, zamestnávatelia) majú typ aktivity, ktorý zodpovedá ich činnosti.
+
+### Negatívne
+
+- Viac typov znamená viac schém; spoločná kostra ostáva rovnaká, pribúda len `recordedBy`.
+
+### Riziká
+
+- `self_tracked`: kvalita a overiteľnosť dát, duplicita s organizovanou aktivitou (ten istý beh zapíše klub aj hodinky). Pravidlá v Q-029.
+- `school_pe`: dáta o maloletých; len súhrnné výstupy, prístup školy a zákonného zástupcu.
+
+## Implementačné poznámky
+
+- Tabuľka typov: [domain-model](/domain-model), sekcia *Typy aktivít*; pojmy v [glossary](/glossary).
+- Číselník SportUp.sk: `docs/catalogs/activities.md` v repozitári `ltksolutions/sportup.sk`.
+
+## Otvorené otázky
+
+- Definícia pravidelnosti (Q-028).
+- Pravidlá pre vlastný záznam a zladenie s indikátormi EÚ (Q-029).
